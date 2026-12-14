@@ -2,14 +2,30 @@
 using namespace std;
 
 int main() {
-    
-    int arr[5] = {10, 20, 30, 40, 50};
+    const int n = 10;
+    int arr[n];
 
-    for (int i = 0; i < 5; i++){
+    cout << "Enter the elements of the array: " << endl;
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    cout << endl;
+    cout << "Element traversal:" << endl;
+    for (int i = 0; i < n; i++) {
         cout << arr[i] << " ";
     }
     cout << endl;
 
+    cout << "SUM of all the elements" << endl;
+
+    int sum = 0;
+
+    for(int i = 0; i < n; i++){
+        sum += arr[i];
+    }
+
+    cout << "Sum of all the elements in the array is: " << sum << endl;
 
     return 0;
 }

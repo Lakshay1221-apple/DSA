@@ -1,24 +1,25 @@
 #include <iostream>
 using namespace std;
 
-int main() {
+int main(){
 
-    int arr[10] = {10, 20, 30, 40, 50};
+    int n = 10;
+    int arr[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+    int pos = 4;
 
-    int n = 5;
-    int position = 3;
+    cout << "Deleting element at position " << pos << endl;
 
-    for(int i = position ; i < n - 1 ; i++){
+    for(int i = pos; i < n -1 ; i++){
         arr[i] = arr[i + 1];
     }
 
     n--;
 
-    for (int i = 0; i < n; i++){
-        cout << arr[i] << endl;
-    }
+    cout << "Array after deletion: ";
+    for(int i = 0; i < n; i++){
+        cout << arr[i] << " ";
+    };
+    cout << endl;
 
     return 0;
-
-
 }
