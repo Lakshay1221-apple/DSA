@@ -1,21 +1,30 @@
 #include <iostream>
 using namespace std;
 
-int main() {
+int main (){
 
-    int arr[] = {30, 55, 21, 45, 90};
+    int arr[5] = {5, 2, 9, 1, 10};
     int n = 5;
-    int index = -1;
 
-    int find = 45;
+    int value = 10;
+
+    int isfound = 0;
+    int foundinx = -1;
 
     for(int i = 0; i < n ; i++){
-        if(find == arr[i]){
-            index = i;
+        if(arr[i] == value){
+            isfound = 1;
+            foundinx = i;
+            cout << "Value found at index: " << i << endl;
+            break;
         }
     }
 
-    cout << find << "found at index" << index << endl;
+    if(isfound == 0){
+        cout << "Value not found in the array" << endl;
+    } else{
+        cout << "Value found at index: " << foundinx << endl;
+    }
 
     return 0;
 }

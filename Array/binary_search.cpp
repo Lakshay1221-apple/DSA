@@ -1,40 +1,38 @@
 #include <iostream>
 using namespace std;
 
-int main() {
+int main(){
 
-    int arr[] = {30, 20, 40, 77, 84};
-
-    int n = 5;
-    int target = 77;
-
-    int index = -1;
+    int n = 10;
+    int arr[10] = {32, 12, 45, 67, 23, 89, 54, 21, 78, 90};
 
     int low = 0;
-    int high = n - 1;
+    int high = n - 1 ;
+
+    int target = 12;
+    int foundinx = -1;
 
     while(low <= high){
+
         int mid = low + (high - low) / 2;
 
         if(arr[mid] == target){
-            index = mid;
-            break;
+            foundinx = mid;
+            break;            
         }
-
-        else if(arr[mid] < target){
+         else if(arr[mid] < target){
             low = mid + 1;
         }
-
-        else{
+         else {
             high = mid - 1;
         }
     }
 
-    if(index != -1){
-        cout << "element found at index" << index << endl;
-    } else {
-        cout << "element not found" << endl;
+    if (foundinx != -1){
+        cout << "Value found at index: " << foundinx << endl;
+    } else{
+        cout << "Value not found in the array" << endl;
     }
 
     return 0;
-}
+ }

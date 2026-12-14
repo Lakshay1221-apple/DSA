@@ -1,17 +1,20 @@
 #include <iostream>
 using namespace std;
 
-int main() {
-    
-    int arr[5] = {31, 29, 93, 74, 65};
+int main(){
 
-    int max = arr[0];
+    int n = 10;
+    int arr[10] = {32, 12, 45, 67, 23, 89, 54, 21, 78, 90};
 
-    for(int i = 0; i < 5; i++){
-        if (arr[i] > max){
-            max = arr[i];
+    int large = arr[0];
+
+    for(int i = 1; i < n; i++){
+        if(arr[i] > large){
+            large = arr[i];
         }
     }
-    cout << "The largest element is: " << max << endl;
+
+    cout << "The largest element is: " << large << endl;
+
     return 0;
 }

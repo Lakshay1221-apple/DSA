@@ -1,23 +1,26 @@
 #include <iostream>
 using namespace std;
 
-int main() {
-    int arr[6] = {31, 29, 93, 74, 65, 92};
+int main(){
 
-    int largest = arr[0];
-    int second_largest = arr[0];
+    int n = 10;
+    int arr[10] = {32, 12, 45, 67, 23, 89, 54, 21, 78, 90};
 
-    for (int i = 0; i < 6; i++){
-        if (arr[i] > largest){
-            largest = arr[i];
+    int large = arr[0];
+    int second_large = arr[0];
+
+    for(int i = 1; i < n; i++){
+        if(arr[i] > large){
+            large = arr[i];
         }
-        if (arr[i] > second_largest && arr[i] != largest){
-            second_largest = arr[i];
-        }
-
+        if(arr[i] > second_large && arr[i] != large){
+            second_large = arr[i];
+        }    
     }
 
-    cout << "The second largest element is: " << second_largest << endl;
+    cout << "The largest element is: " << large << endl;
 
+    cout << "The second largest element is: " << second_large << endl;
+
+    return 0;
 }
-
