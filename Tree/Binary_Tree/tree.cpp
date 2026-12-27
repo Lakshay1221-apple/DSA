@@ -2,39 +2,40 @@
 #include <queue>
 using namespace std;
 
-class node {
-public:
-    int data;
-    node* left;
-    node* right;
+class node{
+    public:
+        int data;
+        node* left;
+        node* right;
 
-    node(int d) {
-        this->data = d;
-        this->left = nullptr;
-        this->right = nullptr;
-    }
+        node(int value){
+            this -> data = value;
+            this -> left = nullptr;
+            this -> right = nullptr;
+        }    
 };
 
-node* buildTree(node* root) {
+node* buildtree(node* root){
 
-    cout << "Enter the data: " << endl;
-    int d;
-    cin >> d;
+    int value;
+    cout << "enter the value" << endl;
+    cin >> value;
 
-    if (d == -1) {
+    if(value == -1){
         return nullptr;
     }
 
-    root = new node(d);
+    root = new node(value);    
 
-    cout << "Enter data for inserting in left of " << d << endl;
-    root->left = buildTree(root->left);
+    cout << "enter the value for inserting in left of " << value << endl;
+    root -> left = buildtree(root->left);
 
-    cout << "Enter data for inserting in right of " << d << endl;
-    root->right = buildTree(root->right);
+    cout << "enter the value for inserting in right of " << value << endl;
+    root -> right = buildtree(root->right);
 
     return root;
 }
+
 
 void levelOrderTraversal(node* root) {
 
@@ -66,16 +67,15 @@ void levelOrderTraversal(node* root) {
                 q.push(temp->right);
             }
         }
-    }
-}
+    }};
 
-int main() {
-
+int main(){
+    
     node* root = nullptr;
 
-    root = buildTree(root);
+    root = buildtree(root);
 
-    cout << "\nLevel Order Traversal:" << endl;
+    cout << "level order traversal of binary tree is: " << endl;
     levelOrderTraversal(root);
 
     return 0;
