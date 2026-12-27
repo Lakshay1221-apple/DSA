@@ -1,8 +1,7 @@
 #include <iostream>
 using namespace std;
 
-
-struct Node {
+struct Node{
     int data;
     Node* next;
 
@@ -12,34 +11,31 @@ struct Node {
     }
 };
 
-int insert_head(Node* &head , int value){
+int insert_head(Node* head , int value){
 
     Node* newNode = new Node(value);
     newNode -> next = head;
     head = newNode;
 
-    cout << "Node inserted at head successfully." << endl;
+    cout << "Insertion at head is successful" << endl;
 
     Node* temp = head;
-    while (temp != nullptr){
+    while(temp != nullptr){
         cout << temp -> data << " ";
         temp = temp -> next;
-    }; 
+    }
     cout << endl;
+};
 
-    return 0; 
-}
-
-int main() {
+int main(){
     
     Node* head = new Node(10);
     head -> next = new Node(20);
     head -> next -> next = new Node(30);
 
     cout << "Before insertion at head: " << endl;
-
     Node* temp = head;
-    while (temp != nullptr){
+    while(temp != nullptr){
         cout << temp -> data << " ";
         temp = temp -> next;
     }

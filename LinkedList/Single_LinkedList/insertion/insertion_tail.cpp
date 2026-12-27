@@ -1,7 +1,8 @@
+//inserting at the tail of the linked list;
 #include <iostream>
 using namespace std;
 
-struct Node {
+struct Node{
     int data;
     Node* next;
 
@@ -9,52 +10,50 @@ struct Node {
         data = value;
         next = nullptr;
     }
-};
+}; 
 
-int transversal(Node* head){
+void transversal(Node* head){
     Node* temp = head;
-    while (temp != nullptr){
+    while(temp != nullptr){
         cout << temp -> data << " ";
         temp = temp -> next;
-    };
+    }
     cout << endl;
-    return 0;
 }
 
 int insert_tail(Node* &head, int value){
 
-    Node *newNode = new Node(value);
+    Node* newNode = new Node(value);
 
     if(head == nullptr){
         head = newNode;
-        
-        cout << "Node inserted at tail successfully." << endl;
-        return transversal(head);
+        cout << "Insertion at tail is successful" << endl;
+        return 0;
     }
 
     Node* temp = head;
-
     while(temp -> next != nullptr){
         temp = temp -> next;
     }
-
     temp -> next = newNode;
-
-    cout << "Node inserted at tail successfully." << endl;
-    return transversal(head);
+    cout << "Insertion at tail is successful" << endl;
+    return 0;
 }
 
-int main () {
-    
+int main(){
+
     Node* head = new Node(10);
     head -> next = new Node(20);
     head -> next -> next = new Node(30);
 
-    cout << "Before the insertion at the taul: " << endl;
-
+    cout << "Before insertion at tail: " << endl;
     transversal(head);
 
     insert_tail(head, 40);
+    insert_tail(head, 50);
 
-    return 0;    
+    cout << "After insertion at tail: " << endl;
+    transversal(head);
+
+    return 0;
 }

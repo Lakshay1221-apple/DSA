@@ -24,8 +24,10 @@ int main(){
         temp = temp -> next;
     }
 
-    cout << "elements of linked list are: " << endl;
+    cout << "Traversal of linked list are: " << endl;
+
     temp = head;
+    
     while(temp != nullptr){
         cout << temp -> data << " " << endl;
         temp = temp -> next;
