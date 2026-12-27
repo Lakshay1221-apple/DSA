@@ -2,47 +2,45 @@
 using namespace std;
 
 int main(){
-    int A[] = {10, 2, 66};
-    int B[] = {90, 11, 44};
 
-    int n = 3;
-    int m = 3;
+    int A[] = {1, 3, 5, 7, 9};
+    int B[] = {2, 4, 6, 8, 10};
 
-    int C[6];
+    int C[10];
+    
+    int i = 0, j = 0, k = 0;
 
-    int i = 0;
-    int j = 0;
-    int k = 0;
+    int m = 5;
+    int n = 5;
 
-
-    while(i < n && j < m){
-
+    while( i < m && j < n){
         if(A[i] < B[j]){
             C[k] = A[i];
             i++;
-        }
-        else {
+        } else {
             C[k] = B[j];
             j++;
         }
         k++;
     }
 
-    while(i < n){
+    while(i < m){
         C[k] = A[i];
         i++;
         k++;
     }
 
-    while( j < m){
+    while(j < n){
         C[k] = B[j];
         j++;
         k++;
     }
 
-     for(int x = 0; x < n + m; x++) {
-        cout << C[x] << " ";
-    }
 
+    cout << "The elements of the merged array are : " << endl;
+    for(int i = 0; i < m + n; i++){
+        cout << C[i] << " ";
+    }
+    cout << endl;
     return 0;
 }

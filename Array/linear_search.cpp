@@ -1,30 +1,23 @@
 #include <iostream>
 using namespace std;
 
-int main (){
+int main(){
 
-    int arr[5] = {5, 2, 9, 1, 10};
-    int n = 5;
+    int n = 10;
+    int arr[10] = { 5, 2, 9, 1, 5, 6, 3, 7, 8, 4 };
 
-    int value = 10;
+    int target = 6;
 
-    int isfound = 0;
-    int foundinx = -1;
+    int foundindex = -1;
 
     for(int i = 0; i < n ; i++){
-        if(arr[i] == value){
-            isfound = 1;
-            foundinx = i;
-            cout << "Value found at index: " << i << endl;
+        if(arr[i] == target){
+            foundindex = i;
             break;
+        } else {
+            foundindex = -1;
         }
     }
 
-    if(isfound == 0){
-        cout << "Value not found in the array" << endl;
-    } else{
-        cout << "Value found at index: " << foundinx << endl;
-    }
-
-    return 0;
+    cout << "Index of the target element is: " << foundindex << endl;
 }
