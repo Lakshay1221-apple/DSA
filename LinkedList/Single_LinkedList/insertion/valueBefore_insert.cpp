@@ -1,7 +1,9 @@
+// linked list insertion before a given value
+
 #include <iostream>
 using namespace std;
 
-struct Node {
+struct Node{
     int data;
     Node* next;
 
@@ -11,67 +13,54 @@ struct Node {
     }
 };
 
-int transversal(Node* head){
+void transversal(Node* head){
     Node* temp = head;
-    while (temp != nullptr){
+    while(temp != nullptr){
         cout << temp -> data << " ";
         temp = temp -> next;
     }
     cout << endl;
-    return 0;
 }
 
-int insert_before_value(Node*  &head , int value, int x){
-    
-    if(head == nullptr) return -1; // list is empty
+int beforeX(Node* &head, int value, int x){
+
+    if(head == nullptr){return -1;}
+
+    Node* newNode = new Node(value);
 
     if(head -> data == x){
-        Node* newNode = new Node(value);
         newNode -> next = head;
         head = newNode;
-
-        cout << "Node inserted before value " << x << " successfully." << endl;
-
-        return transversal(head);
+        cout << "Insertion before " << x << " is successful" << endl;        
     }
-    
-    Node* temp = head;
 
+    Node* temp = head;
     while(temp -> next != nullptr && temp -> next -> data != x){
         temp = temp -> next;
     }
 
-    if(temp -> next == nullptr)  return -1;
+    if(temp -> next == nullptr){ return -1;}
 
-    Node* newNode = new Node(value);
     newNode -> next = temp -> next;
     temp -> next = newNode;
+    cout << "Insertion before " << x << " is successful" << endl;
+}
 
-    cout << "Node inserted before value " << x << " successfully." << endl;
+int main(){
 
-    return transversal(head);
-};
-
-int main() {
-    
     Node* head = new Node(10);
     head -> next = new Node(20);
     head -> next -> next = new Node(30);
-    head -> next -> next -> next = new Node(40);
 
-    cout << "Initial linked list: ";
+    cout << "Before insertion before a given value: " << endl;
     transversal(head);
 
-    int value, x;
-    cout << "Enter the value to insert: ";
-    cin >> value;
-    cout << "Enter the value before which to insert: ";
-    cin >> x;
+    beforeX(head, 5, 10);
+    beforeX(head, 15, 20);
+    beforeX(head, 25, 30);
 
-    int result = insert_before_value(head, value, x);
-    if(result == -1){
-        cout << "Value " << x << " not found in the list." << endl;
-    }
+    cout << "After insertion before a given value: " << endl;
+    transversal(head);
 
     return 0;
 }

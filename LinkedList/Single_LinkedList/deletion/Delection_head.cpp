@@ -1,7 +1,7 @@
 #include <iostream>
 using namespace std;
 
-struct Node {
+struct Node{
     int data;
     Node* next;
 
@@ -11,40 +11,38 @@ struct Node {
     }
 };
 
-int head_deletion(Node* &head){
-    if(head ==  nullptr) return -1; // list is empty
-
-    Node* temp = head; // reference to the current head node
-    head = head -> next; // update head to point to the next node
-    delete temp; // free the memory of the old head node
-
-    cout << "Head node deleted successfully." << endl;
-
-    temp = head;
-    while (temp != nullptr){
+void transversal(Node* head){
+    Node* temp = head;
+    while(temp != nullptr){
         cout << temp -> data << " ";
         temp = temp -> next;
-    };
-    return 0;
+    }
+    cout << endl;
 }
 
-int main() {
-    
+int deleteHead(Node* &head){
+
+    if(head == nullptr){ return -1;}
+
+    Node* temp = head;
+    head = head -> next;
+
+    delete temp;
+}
+
+int main(){
+
     Node* head = new Node(10);
     head -> next = new Node(20);
     head -> next -> next = new Node(30);
 
     cout << "Before deletion of head node: " << endl;
+    transversal(head);
 
-    Node* temp = head;
-    while (temp != nullptr){
-        cout << temp -> data << " ";
-        temp = temp -> next;
-    }
-    cout << endl;
+    deleteHead(head);
 
-    head_deletion(head);   
+    cout << "After deletion of head node: " << endl;
+    transversal(head);
 
     return 0;
-
 }
