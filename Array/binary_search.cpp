@@ -1,38 +1,38 @@
+
 #include <iostream>
 using namespace std;
 
 int main(){
 
-    int n = 10;
-    int arr[10] = {32, 12, 45, 67, 23, 89, 54, 21, 78, 90};
+    const int n = 10;
+    int arr[n];
 
-    int low = 0;
-    int high = n - 1 ;
+    cout << "Enter the value of the array:" << endl;
 
-    int target = 12;
-    int foundinx = -1;
+    for(int i = 0 ; i < n; i++){
+        cin >> arr[i];
+    }
 
-    while(low <= high){
+    int target = 23;
+    int foundindex = -1;
 
-        int mid = low + (high - low) / 2;
+    int min = 0;
+    int max = n - 1;
+
+    while(min <= max){
+
+        int mid = min + (max - min) / 2;
 
         if(arr[mid] == target){
-            foundinx = mid;
-            break;            
+            foundindex = mid;
         }
-         else if(arr[mid] < target){
-            low = mid + 1;
-        }
-         else {
-            high = mid - 1;
-        }
-    }
 
-    if (foundinx != -1){
-        cout << "Value found at index: " << foundinx << endl;
-    } else{
-        cout << "Value not found in the array" << endl;
+        if(arr[mid] < target){
+            min = mid + 1;
+        } else {
+            max = mid - 1;
+        }        
     }
-
-    return 0;
- }
+    
+    cout << "Index of the target element is: " << foundindex << endl;
+}

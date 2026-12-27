@@ -4,22 +4,18 @@ using namespace std;
 int main(){
 
     int n = 10;
-    int arr[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
-    int pos = 4;
+    int arr[10] = { 5, 2, 9, 1, 5, 6, 3, 7, 8, 4 };
 
-    cout << "Deleting element at position " << pos << endl;
+    int pos = 3;
 
-    for(int i = pos; i < n -1 ; i++){
+    for(int i = pos; i < n - 1; i++){
         arr[i] = arr[i + 1];
     }
 
     n--;
 
-    cout << "Array after deletion: ";
+    cout << "The elements of the array after deletion are : " << endl;
     for(int i = 0; i < n; i++){
         cout << arr[i] << " ";
-    };
-    cout << endl;
-
-    return 0;
-}
+    }
+};

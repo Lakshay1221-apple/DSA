@@ -3,26 +3,22 @@ using namespace std;
 
 int main(){
 
+    const int n = 10;
+    int arr[n] = { 5, 2, 9, 1, 5, 6, 3, 7, 8, 4 };
 
-    // bubble sorting algorithm
-    int arr[5] = {5, 2, 9, 1, 5};
-    int n = 5;
-
-    for(int i = 0; i < n -1; i++){
-        for (int j = 0; j < n - 1 - i; j++){
+    for(int i = 0; i < n -1 ; i++){
+        for(int j = 0; j < n - 1 - i ; j++){
             if(arr[j] > arr[j + 1]){
                 int temp = arr[j];
                 arr[j] = arr[j + 1];
-                arr[j  + 1] = temp;
-            }          
+                arr[j + 1] = temp;
+            }
         }
-    } 
+    };
 
-    cout << "Sorted Array: " << endl;
-
+    cout << "The elements of the array after sorting are : " << endl;
     for(int i = 0; i < n; i++){
         cout << arr[i] << " ";
     }
-
-    return 0;
+    cout << endl;
 }
