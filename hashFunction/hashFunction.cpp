@@ -1,93 +1,79 @@
 #include <iostream>
+#include <stdexcept>
 #include <vector>
 #include <list>
-
 using namespace std;
 
-class HashTable {
+class hashTable{
     private:
         int size;
-
         vector<list<int>> table;
 
         int hashFunction(int key){
-            return key % size;
+            return (key % size + size) % size;
         }
 
     public:
+        hashTable(int s){
+            if (s <= 0) {
+                throw invalid_argument("Hash table size must be positive");
+            }
 
-        HashTable(int s){
             size = s;
             table.resize(size);
         }
 
         void insert(int key){
-
             int index = hashFunction(key);
 
-            if(search(key)){
-                cout << "key alredy exists" << endl;
-                return;
+            for (int value : table[index]) {
+                if (value == key) {
+                    cout << "Key " << key << " already exists at index " << index << endl;
+                    return;
+                }
             }
 
-            table[index].push_front(key);
+            table[index].push_back(key);
+            cout << "Inserted key " << key << " at index " << index << endl;
         }
 
-        bool search(int key){
+        bool search(int key) {
             int index = hashFunction(key);
-
-            for(int value : table[index]){
-
-                if(value == key){
+            for (int value : table[index]) {
+                if (value == key) {
                     return true;
                 }
-                else {
-                    return false;
-                }
             }
+            return false;
         }
 
-        void remove(int key){
-
+        void remove(int key) {
             int index = hashFunction(key);
             table[index].remove(key);
         }
 
         void display(){
-            for(int i = 0; i < size; i++){
-                cout << i << " : " << endl;
-
-                for(int value : table[i]){
-                    cout << value << " ";
+            cout << "Hash Table:" << endl;
+            for (int i = 0; i < size; i++) {
+                cout << i << " : ";
+                for (int value : table[i]) {
+                    cout << value << " -> ";
                 }
-                cout << endl;
+                cout << "NULL" << endl;
             }
-        }       
+        }
 };
 
-int main(){
-        
-    HashTable ht(10);
+int main() {
+    hashTable h(10);
 
-    ht.insert(10);
-    ht.insert(20);
-    ht.insert(30);
-    ht.insert(40);
-    ht.insert(50);
-    ht.insert(60);
-    ht.insert(70);
-    ht.insert(80);
-    ht.insert(90);
-    ht.insert(100);
+    h.insert(10);
+    h.insert(20);
+    h.insert(30);
+    h.insert(25);
+    h.insert(20);
 
-    ht.display();
-
-    cout << "Searching for 30: " << (ht.search(30) ? "Found" : "Not Found") << endl;
-    cout << "Searching for 110: " << (ht.search(110) ? "Found" : "Not Found") << endl;
-
-    ht.remove(30);
-    cout << "After removing 30:" << endl;
-    ht.display();
-
+    h.display();
     return 0;
 }
+
